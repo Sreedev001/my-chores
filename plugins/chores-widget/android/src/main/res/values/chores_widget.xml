@@ -1,0 +1,10 @@
+<resources>
+    <string name="chores_widget_name">Today\'s chores</string>
+    <string name="chores_widget_description">See chores for today and other dates</string>
+    <string name="chores_widget_previous">Previous day</string>
+    <string name="chores_widget_next">Next day</string>
+    <color name="chores_widget_bg">#FFFFFF</color>
+    <color name="chores_widget_text">#17211D</color>
+    <color name="chores_widget_muted">#556661</color>
+    <color name="chores_widget_accent">#17694A</color>
+</resources>

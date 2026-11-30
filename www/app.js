@@ -32,6 +32,7 @@ function save() {
   localStorage.setItem(KEY, JSON.stringify(tasks));
   localStorage.setItem(HISTORY, JSON.stringify(history_));
   render();
+  Widget.update(backupData());
   Drive.changed();
 }
 
@@ -321,8 +322,10 @@ function restore(data) {
   return true;
 }
 // Refresh the lists when the app is reopened on a new day.
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { $('lastDone').max = today(); preview(); render(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { $('lastDone').max = today(); preview(); render(); Widget.update(backupData()); } });
 
 resetForm();
 render();
+Widget.start();
+Widget.update(backupData());
 Drive.start(backupData, restore);

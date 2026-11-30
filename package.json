@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "scripts": { "test": "node --test test/logic.test.js" },
-  "dependencies": { "@capacitor/android": "8.6.3", "@capacitor/core": "8.6.3", "drive-auth": "file:plugins/drive-auth" },
+  "dependencies": { "@capacitor/android": "8.6.3", "@capacitor/core": "8.6.3", "chores-widget": "file:plugins/chores-widget", "drive-auth": "file:plugins/drive-auth" },
   "devDependencies": { "@capacitor/cli": "8.6.3" }
 }

@@ -15,6 +15,10 @@ Make sure the hidden `.github` folder and `.gitignore` are included.
 2. Open the run and download **my-chores-apk** (a zip containing the APK).
 3. Copy the APK to your phone and install it (allow installs from that source).
 
+## Home screen widget
+Add it from **Settings → Add widget**, or from your launcher's widget list. Use ◀ ▶ to change the
+date and tap the date to return to today. Tap a chore to open the app.
+
 ## Signing key
 Add the repository secret `DEBUG_KEYSTORE_BASE64` (the keystore file, base64 encoded) so every
 build has the same signature. Without it a temporary cached key is used. Never commit the keystore.

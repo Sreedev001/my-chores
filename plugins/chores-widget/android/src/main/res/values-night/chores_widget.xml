@@ -1,0 +1,6 @@
+<resources>
+    <color name="chores_widget_bg">#1B2320</color>
+    <color name="chores_widget_text">#E8EFEC</color>
+    <color name="chores_widget_muted">#9FB0AA</color>
+    <color name="chores_widget_accent">#5CC79B</color>
+</resources>
