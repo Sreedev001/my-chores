@@ -20,5 +20,6 @@ repositories {
 
 dependencies {
     implementation project(':capacitor-android')
+    implementation "androidx.appcompat:appcompat:${rootProject.ext.androidxAppCompatVersion}"
     implementation "com.google.android.gms:play-services-auth:22.0.0"
 }
