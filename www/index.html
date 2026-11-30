@@ -21,7 +21,8 @@
         <select id="unit"><option value="day">days</option><option value="week">weeks</option><option value="month">months</option></select>
       </label>
     </div>
-    <label>Next due on <input id="due" type="date" required></label>
+    <label>Last done on (leave empty if never done) <input id="lastDone" type="date"></label>
+    <small id="preview"></small>
     <div class="row">
       <button id="save">Add task</button>
       <button type="button" id="cancel" hidden>Cancel</button>

@@ -1,6 +1,7 @@
 # My Chores
 
-A personal chore tracker: add tasks with a repeat period and see what is due today.
+A personal chore tracker: add tasks with a repeat period and the last done date. The app works
+out the schedule and shows what is due today.
 
 ## Upload to GitHub
 Upload everything in this folder to the `main` branch, keeping the folder structure.

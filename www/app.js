@@ -8,7 +8,11 @@ const today = () => {
 const validTask = t => t && typeof t.id === 'string' && typeof t.name === 'string' &&
   Number.isInteger(t.every) && t.every > 0 && t.every < 1000 &&
   ['day', 'week', 'month'].includes(t.unit) && /^\d{4}-\d{2}-\d{2}$/.test(t.due) &&
-  !isNaN(Date.parse(t.due));
+  !isNaN(Date.parse(t.due)) &&
+  (!t.lastDone || (/^\d{4}-\d{2}-\d{2}$/.test(t.lastDone) && !isNaN(Date.parse(t.lastDone))));
+
+const show = s => new Date(s + 'T00:00:00Z').toLocaleDateString('en-IN',
+  { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 let tasks = [];
 try { tasks = JSON.parse(localStorage.getItem(KEY) || '[]').filter(validTask); } catch (e) {}
@@ -34,15 +38,22 @@ function item(t, now) {
   const title = document.createElement('strong');
   title.textContent = t.name;
   const info = document.createElement('small');
-  const when = late > 0 ? `Overdue by ${late} day(s)` : late === 0 ? 'Due today' : `Due in ${-late} day(s), on ${t.due}`;
+  const when = late > 0 ? `Overdue by ${late} day(s)` : late === 0 ? 'Due today' : `Due in ${-late} day(s), on ${show(t.due)}`;
   info.textContent = `${when} · every ${t.every} ${t.unit}(s)`;
+  const last = document.createElement('small');
+  last.textContent = `Last done: ${t.lastDone ? show(t.lastDone) : 'not recorded'}`;
+  // Upcoming dates, assuming each one is done on time.
+  const plan = document.createElement('small');
+  const dates = Chores.schedule(late > 0 ? now : t.due, t.every, t.unit, 4).slice(1);
+  plan.textContent = `Then: ${dates.map(show).join(', ')}`;
   if (late > 0) li.className = 'overdue';
   const row = document.createElement('div');
   row.className = 'row';
   row.append(
     button('Done', () => {
       if (late < 0 && !confirm('Not due yet. Mark as done today?')) return;
-      t.due = Chores.nextDue(today(), t.every, t.unit);
+      t.lastDone = today();
+      t.due = Chores.nextDue(t.lastDone, t.every, t.unit);
       save();
     }),
     button('Edit', () => startEdit(t), true),
@@ -53,7 +64,7 @@ function item(t, now) {
       save();
     }, true)
   );
-  li.append(title, info, row);
+  li.append(title, info, last, plan, row);
   return li;
 }
 
@@ -76,7 +87,9 @@ function fill(list, items, now, empty) {
 
 function startEdit(t) {
   editing = t;
-  for (const f of ['name', 'every', 'unit', 'due']) $(f).value = t[f];
+  for (const f of ['name', 'every', 'unit', 'lastDone']) $(f).value = t[f] || '';
+  $('lastDone').max = today();
+  preview();
   $('save').textContent = 'Save changes';
   $('cancel').hidden = false;
   $('name').focus();
@@ -85,14 +98,29 @@ function startEdit(t) {
 function resetForm() {
   editing = null;
   $('form').reset();
-  $('due').value = today();
+  $('lastDone').max = today();
   $('save').textContent = 'Add task';
   $('cancel').hidden = true;
+  preview();
 }
+
+// Next due date for what is in the form. Older tasks without a last done date keep their date.
+function formDue() {
+  const last = $('lastDone').value;
+  if (last) return Chores.nextDue(last, Number($('every').value), $('unit').value);
+  return editing && !editing.lastDone ? editing.due : today();
+}
+
+function preview() {
+  const every = Number($('every').value);
+  const ok = Number.isInteger(every) && every > 0 && every < 1000 && $('lastDone').validity.valid;
+  $('preview').textContent = ok ? `Next due: ${show(formDue())}` : '';
+}
+$('form').addEventListener('input', preview);
 
 $('form').onsubmit = e => {
   e.preventDefault();
-  const data = { name: $('name').value.trim(), every: Number($('every').value), unit: $('unit').value, due: $('due').value };
+  const data = { name: $('name').value.trim(), every: Number($('every').value), unit: $('unit').value, lastDone: $('lastDone').value, due: formDue() };
   if (!data.name) return;
   if (editing) Object.assign(editing, data);
   else tasks.push({ id: String(Date.now()), ...data });
@@ -112,7 +140,7 @@ $('import').onclick = () => {
   } catch (e) { alert('That backup text is not valid.'); }
 };
 // Refresh the lists when the app is reopened on a new day.
-document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { $('lastDone').max = today(); preview(); render(); } });
 
 resetForm();
 render();

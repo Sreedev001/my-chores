@@ -19,7 +19,11 @@
 
   const daysBetween = (a, b) => Math.round((toDate(b) - toDate(a)) / 86400000);
 
-  const api = { nextDue, daysBetween };
+  // The first date followed by the next ones. Each is counted from the first, so month ends don't drift.
+  const schedule = (first, every, unit, count) =>
+    Array.from({ length: count }, (_, i) => nextDue(first, every * i, unit));
+
+  const api = { nextDue, daysBetween, schedule };
   if (typeof module !== 'undefined') module.exports = api;
   else root.Chores = api;
 })(this);
