@@ -22,6 +22,7 @@ let picked = null; // null means today, so the view follows the calendar
 function save() {
   localStorage.setItem(KEY, JSON.stringify(tasks));
   render();
+  Drive.changed();
 }
 
 function button(text, onClick, plain) {
@@ -201,15 +202,22 @@ $('export').onclick = () => { $('backup').value = JSON.stringify(tasks); $('back
 $('import').onclick = () => {
   try {
     const data = JSON.parse($('backup').value);
-    if (!Array.isArray(data) || !data.every(validTask)) throw new Error();
-    if (!confirm('Replace all current tasks with this backup?')) return;
-    tasks = data;
-    resetForm();
-    save();
+    restore(data);
   } catch (e) { alert('That backup text is not valid.'); }
 };
+
+// Replace all tasks with a backup, after checking it and asking.
+function restore(data) {
+  if (!Array.isArray(data) || !data.every(validTask)) throw new Error('That backup is not valid.');
+  if (!confirm('Replace all current tasks with this backup?')) return false;
+  tasks = data;
+  resetForm();
+  save();
+  return true;
+}
 // Refresh the lists when the app is reopened on a new day.
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { $('lastDone').max = today(); preview(); render(); } });
 
 resetForm();
 render();
+Drive.start(() => tasks, restore);

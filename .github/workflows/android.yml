@@ -14,6 +14,7 @@ jobs:
     env:
       # Keep the signing key where the cache step below can find it.
       ANDROID_USER_HOME: /home/runner/.android
+      HAS_KEY: ${{ secrets.DEBUG_KEYSTORE_BASE64 != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,7 +28,15 @@ jobs:
       - run: npm test
       - run: npx cap add android
       - run: npx cap sync android
+      - name: Use permanent signing key
+        if: env.HAS_KEY == 'true'
+        env:
+          KEYSTORE: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          mkdir -p "$ANDROID_USER_HOME"
+          echo "$KEYSTORE" | base64 --decode > "$ANDROID_USER_HOME/debug.keystore"
       - name: Restore signing key
+        if: env.HAS_KEY != 'true'
         uses: actions/cache@v4
         with:
           path: ~/.android/debug.keystore

@@ -47,6 +47,17 @@
   <h2>Saved tasks</h2>
   <ul id="taskList"></ul>
 
+  <h2>Google Drive backup</h2>
+  <p><small id="driveStatus"></small></p>
+  <div class="row wrap">
+    <button type="button" id="driveConnect" hidden>Connect Google Drive</button>
+    <button type="button" id="driveNow" hidden>Back up now</button>
+    <button type="button" id="driveList" hidden>Manage backups</button>
+    <button type="button" id="driveOff" class="plain" hidden>Disconnect</button>
+  </div>
+  <ul id="backups"></ul>
+
+  <h2>Text backup</h2>
   <div class="row">
     <button type="button" id="export">Show backup</button>
     <button type="button" id="import">Restore backup</button>
@@ -55,6 +66,7 @@
   </section>
 </main>
 <script src="logic.js"></script>
+<script src="drive.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

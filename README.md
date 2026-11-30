@@ -13,10 +13,17 @@ Make sure the hidden `.github` folder and `.gitignore` are included.
 2. Open the run and download **my-chores-apk** (a zip containing the APK).
 3. Copy the APK to your phone and install it (allow installs from that source).
 
-## Updates and your data
-- Tasks are stored only on your device. Use **Show backup** and save the text somewhere safe.
-- This is a debug build for personal use. The signing key is cached by GitHub but the cache can
-  expire; if an update refuses to install, back up, uninstall, install and restore.
+## Signing key
+Add the repository secret `DEBUG_KEYSTORE_BASE64` (the keystore file, base64 encoded) so every
+build has the same signature. Without it a temporary cached key is used. Never commit the keystore.
+
+## Google Drive backup
+In Google Cloud, enable the Google Drive API and create an **Android** OAuth client with package
+name `com.mychores.app` and the SHA-1 of the signing key. Add the scope
+`https://www.googleapis.com/auth/drive.file`. No client ID or secret goes into the code.
+
+The app saves to the **My Chores Backups** folder after changes (one file per day, newest 30 kept).
+It backs up while open; if offline, it retries the next time you open it.
 
 ## Run locally
 `npm install`, `npm test`, then open `www/index.html` in a browser.

@@ -18,3 +18,4 @@ textarea{margin-top:8px}
 nav{margin-bottom:16px}
 button.plain{background:#e6ece9;color:#17211d}
 .date{align-items:end;margin-bottom:0}.date>button{flex:0}
+.wrap{flex-wrap:wrap}
