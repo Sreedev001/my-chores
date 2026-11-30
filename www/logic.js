@@ -33,7 +33,19 @@
     return months % every === 0 && nextDue(first, months, unit) === date;
   }
 
-  const api = { nextDue, daysBetween, schedule, occursOn };
+  const addDays = (date, n) => nextDue(date, n, 'day');
+
+  // CSV text. Cells that a spreadsheet could read as a formula get a leading apostrophe.
+  function toCsv(rows) {
+    const cell = v => {
+      let s = String(v ?? '');
+      if (/^[=+@\t\r]|^-(?!\d+$)/.test(s)) s = "'" + s;
+      return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    };
+    return rows.map(r => r.map(cell).join(',')).join('\n');
+  }
+
+  const api = { nextDue, daysBetween, schedule, occursOn, addDays, toCsv };
   if (typeof module !== 'undefined') module.exports = api;
   else root.Chores = api;
 })(this);

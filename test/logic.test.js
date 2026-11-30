@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { nextDue, daysBetween, schedule, occursOn } = require('../www/logic.js');
+const { nextDue, daysBetween, schedule, occursOn, addDays, toCsv } = require('../www/logic.js');
 
 test('days and weeks', () => {
   assert.strictEqual(nextDue('2026-11-30', 1, 'day'), '2026-12-01');
@@ -21,4 +21,11 @@ test('occurs on a selected date', () => {
   assert.ok(occursOn('2027-01-31', 1, 'month', '2027-02-28'));
   assert.ok(occursOn('2027-01-31', 1, 'month', '2027-03-31'));
   assert.ok(!occursOn('2027-01-31', 2, 'month', '2027-02-28'));
+});
+test('previous and next day', () => {
+  assert.strictEqual(addDays('2026-12-01', -1), '2026-11-30');
+  assert.strictEqual(addDays('2026-12-31', 1), '2027-01-01');
+});
+test('CSV quoting and formula protection', () => {
+  assert.strictEqual(toCsv([['a,b', 'say "hi"', '=1+1', -3, '']]), '"a,b","say ""hi""",\'=1+1,-3,');
 });

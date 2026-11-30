@@ -21,6 +21,8 @@ li.overdue{border-left:5px solid #d64535}
 textarea{margin-top:8px}
 [hidden]{display:none!important}
 nav{margin-bottom:16px}nav button{padding-inline:4px}
-.date{align-items:end;margin-bottom:0}.date>button{flex:0}
 .wrap{flex-wrap:wrap}
 .card p{margin:0}
+nav.row>*{flex:1 0 auto}
+.date{align-items:stretch;margin:4px 0 8px}.date>button{flex:0 0 52px}.date>input{min-width:0}
+#goToday{width:100%}

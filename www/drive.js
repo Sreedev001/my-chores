@@ -13,7 +13,7 @@
   let state = {};
   try { state = JSON.parse(localStorage.getItem(STATE)) || {}; } catch (e) {}
   const keep = () => localStorage.setItem(STATE, JSON.stringify(state));
-  let getTasks, applyTasks, timer;
+  let getData, applyData, timer;
   let queue = Promise.resolve(); // Drive actions run one at a time
 
   const say = text => { $('driveStatus').textContent = text; };
@@ -51,17 +51,18 @@
       'files(id,name,createdTime,modifiedTime,appProperties)')).files;
   }
 
+  const isEmpty = data => !data.tasks.length && !data.history.length;
   const localDay = () => new Date().toLocaleDateString('en-CA');
 
   // One file per day. Today's file is updated; a reinstall or restore starts a new file.
   async function upload(force) {
-    const tasks = getTasks();
-    const content = JSON.stringify(tasks);
-    // Never back up an empty list, so a fresh install can't crowd out good backups.
-    if (!tasks.length) { if (force) say('Nothing to back up yet.'); return; }
+    const data = getData();
+    const content = JSON.stringify(data);
+    // Never back up empty data, so a fresh install can't crowd out good backups.
+    if (isEmpty(data)) { if (force) say('Nothing to back up yet.'); return; }
     if (!force && content === state.saved) return;
     say('Backing up…');
-    const meta = { appProperties: { app: 'my-chores', count: String(tasks.length) } };
+    const meta = { appProperties: { app: 'my-chores', count: String(data.tasks.length) } };
     let id = state.fileDay === localDay() ? state.fileId : null;
     if (id) {
       // Check the file still exists and was not moved to the bin.
@@ -120,9 +121,9 @@
     add('Restore', () => run(async () => {
       if (!state.on) return;
       const data = await json(`${API}/files/${file.id}?alt=media`, {}, true);
-      if (!applyTasks(data)) return status();
+      if (!applyData(data)) return status();
       // Leave the restored file untouched; later changes go to a new one.
-      Object.assign(state, { fileId: null, saved: JSON.stringify(data) });
+      Object.assign(state, { fileId: null, saved: JSON.stringify(getData()) });
       keep();
       say('Backup restored.');
     }));
@@ -139,8 +140,8 @@
 
   window.Drive = {
     start(get, apply) {
-      getTasks = get;
-      applyTasks = apply;
+      getData = get;
+      applyData = apply;
       $('driveConnect').onclick = () => run(async () => {
         say('Connecting…');
         const about = await json(`${API}/about?fields=user(emailAddress)`, {}, true);
@@ -151,7 +152,7 @@
       });
       $('driveNow').onclick = () => run(async () => {
         await request(`${API}/about?fields=user(emailAddress)`, {}, true); // signs in again if needed
-        if (!getTasks().length) return say('Nothing to back up yet.');
+        if (isEmpty(getData())) return say('Nothing to back up yet.');
         await upload(true);
         status();
       });

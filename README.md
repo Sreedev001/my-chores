@@ -2,7 +2,8 @@
 
 A personal chore tracker: add tasks with a repeat period and the last done date. The app works
 out the schedule. The **By date** tab shows the tasks for today or any selected date, and the
-**Saved tasks** tab is where you add and manage them. **Settings** has the theme, backups and
+**Saved tasks** tab is where you add and manage them. The **Done** tab lists completed tasks and copies the
+data for AI analysis. **Settings** has the theme, backups and
 the build number.
 
 ## Upload to GitHub

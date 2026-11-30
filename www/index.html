@@ -16,14 +16,18 @@
   <nav class="row">
     <button type="button" id="tabDay" aria-pressed="true">By date</button>
     <button type="button" id="tabTasks" class="plain" aria-pressed="false">Saved tasks</button>
-    <button type="button" id="tabSettings" class="plain" aria-pressed="false">⚙ Settings</button>
+    <button type="button" id="tabDone" class="plain" aria-pressed="false">Done</button>
+    <button type="button" id="tabSettings" class="plain" aria-pressed="false" aria-label="Settings" title="Settings">⚙</button>
   </nav>
 
   <section id="dayView">
+    <label for="date">Show tasks for</label>
     <div class="row date">
-      <label>Show tasks for <input id="date" type="date"></label>
-      <button type="button" id="goToday">Today</button>
+      <button type="button" id="prevDay" class="plain" aria-label="Previous day">◀</button>
+      <input id="date" type="date">
+      <button type="button" id="nextDay" class="plain" aria-label="Next day">▶</button>
     </div>
+    <button type="button" id="goToday">Today</button>
     <h2 id="dayTitle"></h2>
     <ul id="dayList"></ul>
   </section>
@@ -50,6 +54,17 @@
   <h2>Saved tasks</h2>
   <ul id="taskList"></ul>
 
+  </section>
+
+  <section id="doneView" hidden>
+  <h2>Done tasks</h2>
+  <p><small id="doneSummary" class="muted"></small></p>
+  <div class="row">
+    <button type="button" id="copyAi">Copy data for AI</button>
+  </div>
+  <p><small id="copyStatus" class="muted" role="status"></small></p>
+  <textarea id="aiText" rows="8" readonly hidden aria-label="Data for AI"></textarea>
+  <ul id="doneList"></ul>
   </section>
 
   <section id="settingsView" hidden>
