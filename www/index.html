@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My Chores</title>
 <link rel="stylesheet" href="style.css">
+<script src="build.js"></script>
+<script src="settings.js"></script>
 </head>
 <body>
 <main>
@@ -14,6 +16,7 @@
   <nav class="row">
     <button type="button" id="tabDay" aria-pressed="true">By date</button>
     <button type="button" id="tabTasks" class="plain" aria-pressed="false">Saved tasks</button>
+    <button type="button" id="tabSettings" class="plain" aria-pressed="false">⚙ Settings</button>
   </nav>
 
   <section id="dayView">
@@ -47,6 +50,19 @@
   <h2>Saved tasks</h2>
   <ul id="taskList"></ul>
 
+  </section>
+
+  <section id="settingsView" hidden>
+  <h2>App theme</h2>
+  <div class="card">
+    <label>Appearance
+      <select id="themeMode"><option value="system">Same as phone</option><option value="light">Light</option><option value="dark">Dark</option></select>
+    </label>
+    <label>Colour
+      <select id="themeAccent"><option value="green">Green</option><option value="blue">Blue</option><option value="purple">Purple</option><option value="orange">Orange</option></select>
+    </label>
+  </div>
+
   <h2>Google Drive backup</h2>
   <p><small id="driveStatus"></small></p>
   <div class="row wrap">
@@ -63,6 +79,9 @@
     <button type="button" id="import">Restore backup</button>
   </div>
   <textarea id="backup" rows="5" placeholder="Backup text appears here. Paste it here to restore."></textarea>
+
+  <h2>About</h2>
+  <p class="muted">My Chores · <span id="version"></span></p>
   </section>
 </main>
 <script src="logic.js"></script>

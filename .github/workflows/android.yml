@@ -26,6 +26,8 @@ jobs:
           java-version: 21
       - run: npm ci
       - run: npm test
+      - name: Add build number
+        run: echo "window.BUILD = '${{ github.run_number }}';" > www/build.js
       - run: npx cap add android
       - run: npx cap sync android
       - name: Use permanent signing key

@@ -1,21 +1,26 @@
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,sans-serif;background:#f4f6f5;color:#17211d}
+:root{color-scheme:light;--bg:#f4f6f5;--card:#fff;--text:#17211d;--muted:#556661;--line:#dde3e0;--field:#bbc6c1;--soft:#e6ece9;--accent:#17694a}
+:root[data-accent=blue]{--accent:#1d5fa8}
+:root[data-accent=purple]{--accent:#6b3fa0}
+:root[data-accent=orange]{--accent:#a84a0f}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111614;--card:#1b2320;--text:#e8efec;--muted:#9fb0aa;--line:#2c3733;--field:#475650;--soft:#2b3531}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--text)}
 main{max-width:520px;margin:auto;padding:max(16px,env(safe-area-inset-top)) 16px 32px}
 h1{margin:0}h2{font-size:1.05rem;margin-top:28px}
-#today{color:#566;margin-top:4px}
-form,li{background:#fff;border:1px solid #dde3e0;border-radius:12px;padding:12px}
-form{display:grid;gap:10px}
+#today,li small,.muted{color:var(--muted)}#today{margin-top:4px}
+form,li,.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+form,.card{display:grid;gap:10px}
 .row{display:flex;gap:8px}.row>*{flex:1}
 label{display:grid;gap:4px;font-size:.85rem}
-input,select,textarea,button{font:inherit;padding:10px;border:1px solid #bbc6c1;border-radius:8px;width:100%;background:#fff;color:inherit}
-button{background:#17694a;color:#fff;border:0;width:auto}
+input,select,textarea,button{font:inherit;padding:10px;border:1px solid var(--field);border-radius:8px;width:100%;background:var(--card);color:inherit}
+button{background:var(--accent);color:#fff;border:0;width:auto}
+button.plain,li button.plain,#cancel{background:var(--soft);color:var(--text)}
 ul{list-style:none;padding:0;display:grid;gap:8px}
 li{display:grid;gap:8px}
-li small{color:#566}li.overdue{border-left:5px solid #c0392b}
-li button.plain,#cancel{background:#e6ece9;color:#17211d}
+li.overdue{border-left:5px solid #d64535}
 textarea{margin-top:8px}
 [hidden]{display:none!important}
-nav{margin-bottom:16px}
-button.plain{background:#e6ece9;color:#17211d}
+nav{margin-bottom:16px}nav button{padding-inline:4px}
 .date{align-items:end;margin-bottom:0}.date>button{flex:0}
 .wrap{flex-wrap:wrap}
+.card p{margin:0}

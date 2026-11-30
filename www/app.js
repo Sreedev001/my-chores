@@ -87,7 +87,7 @@ function showDay(date, now) {
 }
 
 function openTab(name) {
-  for (const [id, view] of [['tabDay', 'dayView'], ['tabTasks', 'tasksView']]) {
+  for (const [id, view] of [['tabDay', 'dayView'], ['tabTasks', 'tasksView'], ['tabSettings', 'settingsView']]) {
     const on = id === name;
     $(view).hidden = !on;
     $(id).className = on ? '' : 'plain';
@@ -190,6 +190,7 @@ $('form').onsubmit = e => {
 $('cancel').onclick = resetForm;
 $('tabDay').onclick = () => openTab('tabDay');
 $('tabTasks').onclick = () => openTab('tabTasks');
+$('tabSettings').onclick = () => openTab('tabSettings');
 // Don't rewrite the date field while it is being typed in.
 $('date').oninput = () => {
   const now = today(), value = $('date').value;
