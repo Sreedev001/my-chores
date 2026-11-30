@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Chores</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>My Chores</h1>
+  <p id="today"></p>
+
+  <form id="form">
+    <input id="name" placeholder="Task name" maxlength="80" required>
+    <div class="row">
+      <label>Repeat every
+        <input id="every" type="number" min="1" max="999" value="7" required>
+      </label>
+      <label>Unit
+        <select id="unit"><option value="day">days</option><option value="week">weeks</option><option value="month">months</option></select>
+      </label>
+    </div>
+    <label>Next due on <input id="due" type="date" required></label>
+    <div class="row">
+      <button id="save">Add task</button>
+      <button type="button" id="cancel" hidden>Cancel</button>
+    </div>
+  </form>
+
+  <h2>To do today</h2>
+  <ul id="dueList"></ul>
+  <h2>Upcoming</h2>
+  <ul id="laterList"></ul>
+
+  <div class="row">
+    <button type="button" id="export">Show backup</button>
+    <button type="button" id="import">Restore backup</button>
+  </div>
+  <textarea id="backup" rows="5" placeholder="Backup text appears here. Paste it here to restore."></textarea>
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

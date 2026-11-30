@@ -1,0 +1,8 @@
+{
+  "name": "my-chores",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "test": "node --test test/logic.test.js" },
+  "dependencies": { "@capacitor/android": "8.6.3", "@capacitor/core": "8.6.3" },
+  "devDependencies": { "@capacitor/cli": "8.6.3" }
+}
