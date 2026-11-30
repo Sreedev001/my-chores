@@ -11,6 +11,21 @@
   <h1>My Chores</h1>
   <p id="today"></p>
 
+  <nav class="row">
+    <button type="button" id="tabDay" aria-pressed="true">By date</button>
+    <button type="button" id="tabTasks" class="plain" aria-pressed="false">Saved tasks</button>
+  </nav>
+
+  <section id="dayView">
+    <div class="row date">
+      <label>Show tasks for <input id="date" type="date"></label>
+      <button type="button" id="goToday">Today</button>
+    </div>
+    <h2 id="dayTitle"></h2>
+    <ul id="dayList"></ul>
+  </section>
+
+  <section id="tasksView" hidden>
   <form id="form">
     <input id="name" placeholder="Task name" maxlength="80" required>
     <div class="row">
@@ -29,16 +44,15 @@
     </div>
   </form>
 
-  <h2>To do today</h2>
-  <ul id="dueList"></ul>
-  <h2>Upcoming</h2>
-  <ul id="laterList"></ul>
+  <h2>Saved tasks</h2>
+  <ul id="taskList"></ul>
 
   <div class="row">
     <button type="button" id="export">Show backup</button>
     <button type="button" id="import">Restore backup</button>
   </div>
   <textarea id="backup" rows="5" placeholder="Backup text appears here. Paste it here to restore."></textarea>
+  </section>
 </main>
 <script src="logic.js"></script>
 <script src="app.js"></script>

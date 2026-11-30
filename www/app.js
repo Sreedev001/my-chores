@@ -17,6 +17,7 @@ const show = s => new Date(s + 'T00:00:00Z').toLocaleDateString('en-IN',
 let tasks = [];
 try { tasks = JSON.parse(localStorage.getItem(KEY) || '[]').filter(validTask); } catch (e) {}
 let editing = null;
+let picked = null; // null means today, so the view follows the calendar
 
 function save() {
   localStorage.setItem(KEY, JSON.stringify(tasks));
@@ -30,6 +31,67 @@ function button(text, onClick, plain) {
   if (plain) b.className = 'plain';
   b.onclick = onClick;
   return b;
+}
+
+function markDone(t) {
+  if (t.due > today() && !confirm('Not due yet. Mark as done today?')) return;
+  t.lastDone = today();
+  t.due = Chores.nextDue(t.lastDone, t.every, t.unit);
+  save();
+}
+
+// A card for the date view. Only today's tasks can be marked done.
+function dayItem(t, date, now) {
+  const li = document.createElement('li');
+  const title = document.createElement('strong');
+  title.textContent = t.name;
+  const info = document.createElement('small');
+  const late = Chores.daysBetween(t.due, now);
+  info.textContent = date < now ? 'Done on this day'
+    : date > now ? `Scheduled · every ${t.every} ${t.unit}(s)`
+    : late > 0 ? `Overdue by ${late} day(s)` : 'Due today';
+  li.append(title, info);
+  if (date === now) {
+    if (late > 0) li.className = 'overdue';
+    li.append(button('Done', () => markDone(t)));
+  }
+  return li;
+}
+
+function renderDay(now) {
+  const date = picked || now;
+  $('date').value = date;
+  showDay(date, now);
+}
+
+function showDay(date, now) {
+  let list, heading, empty;
+  if (date < now) {
+    list = tasks.filter(t => t.lastDone === date);
+    heading = `Done on ${show(date)}`;
+    empty = 'No record for this day. Only the latest completion of each task is kept.';
+  } else if (date === now) {
+    list = tasks.filter(t => t.due <= now);
+    heading = 'To do today';
+    empty = 'Nothing due. Enjoy your day!';
+  } else {
+    // Overdue tasks are assumed to be done today.
+    list = tasks.filter(t => Chores.occursOn(t.due > now ? t.due : now, t.every, t.unit, date));
+    heading = `Scheduled for ${show(date)}`;
+    empty = 'No tasks scheduled for this day.';
+  }
+  $('dayTitle').textContent = heading;
+  list.sort((a, b) => a.due.localeCompare(b.due));
+  fill($('dayList'), list.map(t => dayItem(t, date, now)), empty);
+}
+
+function openTab(name) {
+  for (const [id, view] of [['tabDay', 'dayView'], ['tabTasks', 'tasksView']]) {
+    const on = id === name;
+    $(view).hidden = !on;
+    $(id).className = on ? '' : 'plain';
+    $(id).setAttribute('aria-pressed', on);
+  }
 }
 
 function item(t, now) {
@@ -50,12 +112,7 @@ function item(t, now) {
   const row = document.createElement('div');
   row.className = 'row';
   row.append(
-    button('Done', () => {
-      if (late < 0 && !confirm('Not due yet. Mark as done today?')) return;
-      t.lastDone = today();
-      t.due = Chores.nextDue(t.lastDone, t.every, t.unit);
-      save();
-    }),
+    button('Done', () => markDone(t)),
     button('Edit', () => startEdit(t), true),
     button('Delete', () => {
       if (!confirm(`Delete "${t.name}"?`)) return;
@@ -72,12 +129,14 @@ function render() {
   const now = today();
   $('today').textContent = new Date().toDateString();
   const sorted = [...tasks].sort((a, b) => a.due.localeCompare(b.due));
-  fill($('dueList'), sorted.filter(t => t.due <= now), now, 'Nothing due. Enjoy your day!');
-  fill($('laterList'), sorted.filter(t => t.due > now), now, 'No upcoming tasks.');
+  fill($('taskList'), sorted.map(t => item(t, now)), 'No saved tasks yet. Add one above.');
+  // Allow looking up to five years ahead.
+  $('date').max = `${Number(now.slice(0, 4)) + 5}-12-31`;
+  renderDay(now);
 }
 
-function fill(list, items, now, empty) {
-  list.replaceChildren(...items.map(t => item(t, now)));
+function fill(list, items, empty) {
+  list.replaceChildren(...items);
   if (!items.length) {
     const li = document.createElement('li');
     li.textContent = empty;
@@ -128,6 +187,16 @@ $('form').onsubmit = e => {
   save();
 };
 $('cancel').onclick = resetForm;
+$('tabDay').onclick = () => openTab('tabDay');
+$('tabTasks').onclick = () => openTab('tabTasks');
+// Don't rewrite the date field while it is being typed in.
+$('date').oninput = () => {
+  const now = today(), value = $('date').value;
+  if (!value || !$('date').validity.valid) return;
+  picked = value === now ? null : value;
+  showDay(value, now);
+};
+$('goToday').onclick = () => { picked = null; renderDay(today()); };
 $('export').onclick = () => { $('backup').value = JSON.stringify(tasks); $('backup').select(); };
 $('import').onclick = () => {
   try {

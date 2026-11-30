@@ -23,7 +23,17 @@
   const schedule = (first, every, unit, count) =>
     Array.from({ length: count }, (_, i) => nextDue(first, every * i, unit));
 
-  const api = { nextDue, daysBetween, schedule };
+  // Is `date` one of the scheduled dates starting at `first`?
+  function occursOn(first, every, unit, date) {
+    const gap = daysBetween(first, date);
+    if (gap < 0) return false;
+    if (unit !== 'month') return gap % (every * (unit === 'week' ? 7 : 1)) === 0;
+    const a = toDate(first), b = toDate(date);
+    const months = (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + b.getUTCMonth() - a.getUTCMonth();
+    return months % every === 0 && nextDue(first, months, unit) === date;
+  }
+
+  const api = { nextDue, daysBetween, schedule, occursOn };
   if (typeof module !== 'undefined') module.exports = api;
   else root.Chores = api;
 })(this);

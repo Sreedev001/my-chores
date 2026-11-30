@@ -15,3 +15,6 @@ li small{color:#566}li.overdue{border-left:5px solid #c0392b}
 li button.plain,#cancel{background:#e6ece9;color:#17211d}
 textarea{margin-top:8px}
 [hidden]{display:none!important}
+nav{margin-bottom:16px}
+button.plain{background:#e6ece9;color:#17211d}
+.date{align-items:end;margin-bottom:0}.date>button{flex:0}
